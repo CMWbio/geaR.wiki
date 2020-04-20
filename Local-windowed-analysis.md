@@ -46,7 +46,7 @@ pops <- tibble::data_frame(Sample = samples[c(1:6,9,10)], Population = c("dorsal
 
 ```
 
-For this analysis we want to carry out two tasks:
+For this analysis we want to carry out three tasks:
 
 1. Calculate dXY, pi and Fst across each window for the two loci
 2. Calculate f4 and fd across each window for the two loci
