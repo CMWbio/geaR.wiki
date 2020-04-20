@@ -19,6 +19,7 @@ seqVCF2GDS(vcf.fn = vcfName,
 We will then construct loci for the analysis, in this case 100kb tiled windows.
 
 ```
+# we can use the fasta index to determine the scaffold lengths
 df <- readr::read_tsv("GCF_000789215.1_ASM78921v2_genomic.fna.fai", col_names = FALSE)
 
 contigMD <- tibble::data_frame(ID = df[[1]], length = df[[2]])
@@ -26,7 +27,7 @@ contigMD <- tibble::data_frame(ID = df[[1]], length = df[[2]])
 
 # Parameters
 ## we set a windowSize of 100kb, a stepSize of 0 and resolve across two cores.
-loci <- windowMaker(contigMD, windowSize = 1000000, stepSize = 0,  nCores = 2)
+loci <- windowMaker(contigMD, windowSize = 100000, stepSize = 0,  nCores = 2)
 
 ```
 We then open the GDS and use the sample names to construct a dataframe containing our population metadata. 
