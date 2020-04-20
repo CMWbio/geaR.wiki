@@ -1,0 +1,1 @@
+# Output fasta file for coding sequence within locus
