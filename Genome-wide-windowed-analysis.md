@@ -1,5 +1,6 @@
 # Genome-wide windowed analysis
-Here we will carry out a Genome-wide analysis on VCF data from (white pupa paper). Obviously directory/file names will need to be changed for your analysis.
+Here we will carry out a Genome-wide analysis on VCF data from (white pupa paper). The goal of the analysis is to identify regions of the genome introgressed from one species into another.
+Obviously directory/file names will need to be changed for your analysis.
 
 First we will need to convert the VCF data to GDS format. This is required to carry out the analysis but also has the added benefit of using much less disk space.
 
@@ -28,3 +29,42 @@ contigMD <- tibble::data_frame(ID = df[[1]], length = df[[2]])
 loci <- windowMaker(contigMD, windowSize = 1000000, stepSize = 0,  nCores = 2)
 
 ```
+We then open the GDS and use the sample names to construct a dataframe containing our population metadata. 
+
+```
+# open a connection to the GDS
+GDS <- seqOpen(gdsName, allow.duplicate = TRUE)
+
+# use SeqArray to query the GDS for sample names
+samples <- SeqArray::seqGetData(gdsfile = GDS, var.name = "sample.id")
+
+# construct the population metadata with 8 samples belonging to 4 populations
+pops <- tibble::data_frame(Sample = samples[c(1:6,9,10)], Population = c("dorsalis", "dorsalis", "tryoni", "tryoni", "hybrid", "hybrid", "oleae", "oleae"))
+
+```
+
+For this analysis we want to carry out two tasks:
+
+1. Calculate dXY, pi and Fst across each window for the whole genome 
+2. Calculate f4 and fd across each window for the whole genome
+
+This will require us to construct three cogs:
+
+* argCog: contains general arguments for the analysis
+* divCog: contains arguments specific to the diversity module
+* admixCog: contains arguments specific to the admixture module
+
+```
+# general arguments for the analysis
+## we will run the analysis with two cores where indels are removed and windows must contain 50% of genotypes (50kb for a 100kb window)
+argCog <- makeCog(analysisType = "args", ploidy = 2, nCores = 2, minSites = 0.5, pairwiseDeletion = TRUE, removeIndels = TRUE)
+
+### set up diverstity analysis
+divCog <- makeCog(analysisType = "diversityFULL", stats = "all")
+
+# We want to identify regions of the genome introgressed from "dorsalis" into "hybrid" with "tryoni" as the ingroup and "oleae: as the outgroup.
+admixCog <- makeCog(analysisType = "admixture", threePop = list(),
+                    fourPop = list(c("tryoni", "hybrid", "dorsalis", "oleae")))
+
+```
+
