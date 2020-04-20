@@ -17,6 +17,10 @@ seqVCF2GDS(vcf.fn = vcfName,
 ```
 
 We will then construct loci for the analysis, in this case 1kb tiled windows.
+The loci of interest are:
+
+* NW_011876398.1:3000000-4000000 
+* NW_011876372.1:250000-1200000
 
 ```
 # we will construct a Grange around the putative breakpoints on two scaffolds.
