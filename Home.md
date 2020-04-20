@@ -8,7 +8,7 @@ Analysis can be carried out using classical approaches such as sliding windows, 
 ## Workflows 
 Link out to workflows for common use cases:
 
-* Genome-wide windowed analysis
+* [Genome-wide windowed analysis](https://github.com/CMWbio/geaR/wiki/Genome-wide-windowed-analysis)
 * Local windowed analysis 
 * Output fasta file for coding sequence within locus 
 * Genome-wide analysis of 4-fold codons
