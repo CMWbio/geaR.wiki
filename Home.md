@@ -2,7 +2,7 @@
 
 ## Introduction
 The package GDS evolutionary analysis in R or `geaR` is designed to aid with evolutionary and population genetic analysis across whole genome genotype data in the `GDS` format.  
-Analysis can be carried out using classical approaches such as sliding windows, however the main strength of geaR is the ability to include only certain types of features in the analysis.
+Analysis can be carried out using classical approaches such as sliding windows, however the main strength of geaR is the ability to customize what genotypes are analyzed.
 
 
 ## Workflows 
