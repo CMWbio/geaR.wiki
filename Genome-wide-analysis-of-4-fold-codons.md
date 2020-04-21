@@ -37,7 +37,7 @@ The codon index can be stored either on disk as an SQL database or in memory as 
 
 
 ```
-cds <- makeFeatures("dorsalisAnnotation3.gff", longestIsoform = TRUE, nCores = 2, includeRange = gr,) 
+cds <- makeFeatures("dorsalisAnnotation3.gff", longestIsoform = TRUE, nCores = 2, includeRange = gr) 
 
 ## The reference genome will need to be read in using the BioStrings package 
 ref <- Biostrings::readDNAStringSet("references/GCF_000789215.1_ASM78921v2_genomic.fna")
@@ -80,11 +80,11 @@ pops <- tibble::data_frame(Sample = samples[c(1:6,9,10)], Population = c("dorsal
 
 ```
 
-For this analysis we want to carry out two tasks:
+For this analysis we want to carry out a single task:
 
 1. Calculate nucleotide diversity across each window
 
-This will require us to construct three cogs:
+This will require us to construct two cogs:
 
 * argCog: contains general arguments for the analysis
 * divCog: contains arguments specific to the diversity module
