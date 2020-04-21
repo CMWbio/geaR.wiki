@@ -69,7 +69,7 @@ outLociCog <-  makeCog(analysisType = "outputLoci", outputDirectory = outDir, al
 We can then construct the geaR object and run the analysis.
 
 ```
-gear100kb <- makeGear(loci, populations = pops, outgroup = "oleae", cogs = list(argCog, outLociCog))
+gearCDS <- makeGear(loci, populations = pops, outgroup = "oleae", cogs = list(argCog, outLociCog))
 
-gear100kb <- analyzeGear(GDS, gear = gear100kb)
+gearCDS <- analyzeGear(GDS, gear = gear100kb)
 ```
