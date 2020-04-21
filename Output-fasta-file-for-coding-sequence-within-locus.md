@@ -71,5 +71,5 @@ We can then construct the geaR object and run the analysis.
 ```
 gearCDS <- makeGear(loci, populations = pops, outgroup = "oleae", cogs = list(argCog, outLociCog))
 
-gearCDS <- analyzeGear(GDS, gear = gear100kb)
+gearCDS <- analyzeGear(GDS, gear = gearCDS)
 ```
